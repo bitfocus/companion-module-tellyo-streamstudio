@@ -72,7 +72,11 @@ class StreamStudioInstance extends InstanceBase<Config> {
             return;
         }
 
-        this.connectToWsServer();
+        try {
+            await this.connectToWsServer();
+        } catch (e) {
+            this.updateStatus(InstanceStatus.ConnectionFailure);
+        }
     }
 
     public getConfigFields(): SomeCompanionConfigField[] {
